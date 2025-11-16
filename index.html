@@ -1,0 +1,199 @@
+
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اللوغاريتمات التفاعلية</title>
+<style>
+body {font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background:#f3f6f9; margin:0; padding:0;}
+header, footer {background:#3f51b5; color:white; text-align:center; padding:2rem;}
+nav {background:#5c6bc0; text-align:center; padding:1rem;}
+nav a {color:white; margin:0 10px; text-decoration:none; font-weight:bold; padding:0.5rem 1rem; border-radius:5px; display:inline-block;}
+nav a:hover {background:#3949ab;}:
+.container {max-width:1000px; margin:2rem auto; padding:2rem; background:white; border-radius:12px; box-shadow:0 8px 20px rgba(0,0,0,0.1);}
+section {margin-bottom:2.5rem;}
+h2 {color:#303f9f; border-bottom:2px solid #3f51b5; padding-bottom:8px; margin-bottom:1rem;}
+input, select {padding:0.5rem; margin:0.5rem 0; width:100%; max-width:200px; border-radius:5px; border:1px solid #ccc;}
+button {padding:0.5rem 1rem; background:#3f51b5; color:white; border:none; border-radius:5px; cursor:pointer; margin-top:0.5rem;}
+button:hover {background:#303f9f;}
+.result {margin-top:1rem; padding:0.5rem; border-radius:5px;}
+.success {background:#c8e6c9; color:#256029;}
+.error {background:#ffe0b2; color:#bf360c;}
+.option {padding:0.5rem; margin:0.3rem 0; border:1px solid #ccc; border-radius:5px; cursor:pointer;}
+.option:hover {background:#e0e0e0;}
+.correct {background:#c8e6c9; border-color:#256029;}
+.incorrect {background:#ffe0b2; border-color:#bf360c;}
+canvas {border:1px solid #ccc; border-radius:10px; width:100%; max-width:800px; height:400px; display:block; margin-top:1rem;}
+ul {padding-left:1.2rem;}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>اللوغاريتمات التفاعلية</h1>
+  <p>استكشف عالم اللوغاريتمات وتطبيقاتها العملية في حياتنا اليومية</p>
+</header>
+
+<nav>
+  <a href="#definitions">التعريفات</a>
+  <a href="#concepts">المفاهيم</a>
+  <a href="#log">حاسبة اللوغاريتم</a>
+  <a href="#compound">الفائدة المركبة</a>
+  <a href="#graph">الرسم البياني</a>
+  <a href="#quiz">اختبار</a>
+  <a href="#students">طالبات المشروع</a>
+</nav>
+
+<div class="container">
+
+<section id="definitions">
+  <h2>تعريف اللوغاريتم</h2>
+  <p><strong>اللوغاريتم:</strong> هو العملية العكسية للأسس. إذا كان لدينا:</p>
+  <p style="font-weight:bold;">b^c = a &nbsp; ⟹ &nbsp; log<sub>b</sub>(a) = c</p>
+  <p>اكتشف اللوغاريتمات في القرن السابع عشر على يد العالم <strong>جون نابير</strong>، وساهمت بشكل كبير في تبسيط العمليات الحسابية المعقدة قبل اختراع الآلات الحاسبة.</p>
+  <h3>أنواع اللوغاريتمات الحسابية:</h3>
+  <ul>
+    <li><strong>اللوغاريتم الجمعي:</strong> log(a) + log(b) = log(a*b)</li>
+    <li><strong>اللوغاريتم الطرحي:</strong> log(a) - log(b) = log(a/b)</li>
+    <li><strong>اللوغاريتم الضربي:</strong> n*log(a) = log(a^n)</li>
+    <li><strong>اللوغاريتم القسمي:</strong> يستخدم لتبسيط عمليات القسمة في الحسابات الكبيرة</li>
+  </ul>
+</section>
+
+<section id="concepts">
+  <h2>المفاهيم الأساسية وربط الحياة اليومية</h2>
+  <ul>
+    <li>قياس الزلازل: مقياس ريختر يعتمد على اللوغاريتمات.</li>
+    <li>الفوائد البنكية: الفائدة المركبة تُحسب باستخدام اللوغاريتمات للتنبؤ بالنمو المالي.</li>
+    <li>الضوضاء والصوت: ديسيبل الصوت يعتمد على اللوغاريتمات.</li>
+    <li>تحليل البيانات والنمو الأسي: اللوغاريتمات تساعد في فهم حجم البيانات الكبيرة وتقليل التعقيد.</li>
+  </ul>
+</section>
+
+<section id="log">
+  <h2>حاسبة اللوغاريتم</h2>
+  <label>العدد:</label>
+  <input type="number" id="logNumber" placeholder="أدخل العدد">
+  <label>الأساس:</label>
+  <input type="number" id="logBase" placeholder="أدخل الأساس">
+  <button onclick="calculateLog()">احسب</button>
+  <div id="logResult" class="result"></div>
+</section>
+
+<section id="compound">
+  <h2>حاسبة الفائدة المركبة</h2>
+  <label>المبلغ الأساسي:</label>
+  <input type="number" id="principal" placeholder="المبلغ الأساسي">
+  <label>النسبة %:</label>
+  <input type="number" id="rate" placeholder="معدل الفائدة السنوي">
+  <label>عدد السنوات:</label>
+  <input type="number" id="years" placeholder="عدد السنوات">
+  <button onclick="calculateCompound()">احسب</button>
+  <div id="compoundResult" class="result"></div>
+</section>
+
+<section id="graph">
+  <h2>الرسم البياني للدوال اللوغاريتمية</h2>
+  <label>اختر نوع الدالة:</label>
+  <select id="functionType" onchange="drawLogFunction()">
+    <option value="log">ln(x)</option>
+    <option value="log10">log₁₀(x)</option>
+    <option value="log2">log₂(x)</option>
+  </select>
+  <button onclick="drawLogFunction()">تحديث الرسم</button>
+  <canvas id="logCanvas"></canvas>
+</section>
+
+<section id="quiz">
+  <h2>اختبار معرفتك باللوغاريتمات</h2>
+
+  <div class="question">
+    <p>1. ما قيمة log<sub>3</sub>(27)؟</p>
+    <div class="option" onclick="checkAnswer(this,'correct')">3</div>
+    <div class="option" onclick="checkAnswer(this,'incorrect')">9</div>
+    <div class="option" onclick="checkAnswer(this,'incorrect')">27</div>
+  </div>
+
+  <div class="question">
+    <p>2. أي من الخيارات التالية يساوي log<sub>2</sub>(8) + log<sub>2</sub>(4)؟</p>
+    <div class="option" onclick="checkAnswer(this,'incorrect')">log<sub>2</sub>(12)</div>
+    <div class="option" onclick="checkAnswer(this,'correct')">log<sub>2</sub>(32)</div>
+    <div class="option" onclick="checkAnswer(this,'incorrect')">log<sub>4</sub>(32)</div>
+  </div>
+</section>
+
+<section id="students">
+  <h2>طالبات المشروع</h2>
+  <ul>
+    <li>عائشة حكمي – الفصل: 3/4 – السنة: 2025</li>
+    <li>تالا البلبل – الفصل: 3/4 – السنة: 2025</li>
+    <li>نوف فايز – الفصل: 3/4 – السنة: 2025</li>
+  </ul>
+</section>
+
+</div>
+
+<footer>
+  <p>© 2025 - جميع الحقوق محفوظة</p>
+</footer>
+
+<script>
+function calculateLog() {
+  let num = Number(document.getElementById("logNumber").value);
+  let base = Number(document.getElementById("logBase").value);
+  let resultBox = document.getElementById("logResult");
+  if(num <=0 || base<=0 || base==1){
+    resultBox.innerText="مدخلات غير صحيحة: العدد والأساس يجب أن يكونا موجبين والأساس ≠ 1";
+    resultBox.className="result error"; return;
+  }
+  let res = Math.log(num)/Math.log(base);
+  resultBox.innerText="النتيجة: "+res.toFixed(4);
+  resultBox.className="result success";
+}
+
+function calculateCompound(){
+  let P = Number(document.getElementById("principal").value);
+  let r = Number(document.getElementById("rate").value)/100;
+  let t = Number(document.getElementById("years").value);
+  let resultBox = document.getElementById("compoundResult");
+  if(P<=0 || r<=0 || t<=0){
+    resultBox.innerText="يرجى إدخال قيم صحيحة";
+    resultBox.className="result error"; return;
+  }
+  let amount = P * Math.pow(1+r, t);
+  resultBox.innerText="المبلغ بعد "+t+" سنوات: "+amount.toFixed(2);
+  resultBox.className="result success";
+}
+
+function drawLogFunction(){
+  const canvas = document.getElementById("logCanvas");
+  const ctx = canvas.getContext("2d");
+  const func = document.getElementById("functionType").value;
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  const w = canvas.width, h=canvas.height, pad=50;
+  ctx.strokeStyle="#333"; ctx.lineWidth=2;
+  // المحاور
+  ctx.beginPath(); ctx.moveTo(pad,h-pad); ctx.lineTo(w-pad,h-pad); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(pad,h-pad); ctx.lineTo(pad,pad); ctx.stroke();
+  // الدالة
+  ctx.strokeStyle="#ff4081"; ctx.lineWidth=2;
+  ctx.beginPath(); let first=true;
+  for(let i=1;i<=w-pad;i++){
+    let x = i/(w-pad)*10; let y;
+    switch(func){case"log":y=Math.log(x);break; case"log2":y=Math.log2(x);break; case"log10":y=Math.log10(x);break;}
+    let cx=pad + i; let cy=h-pad - (y+2)*50;
+    if(first){ctx.moveTo(cx,cy); first=false;} else{ctx.lineTo(cx,cy);}
+  }
+  ctx.stroke();
+}
+
+function checkAnswer(elem,type){
+  if(type=="correct"){elem.className="option correct";}
+  else{elem.className="option incorrect";}
+}
+</script>
+
+</body>
+</html>
